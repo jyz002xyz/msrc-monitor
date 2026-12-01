@@ -5,6 +5,50 @@
   },
   "filings": [
     {
+      "key": "CA:2026-11-30:proliance-surgeons-inc:2026-07-30",
+      "jurisdiction": "CA",
+      "organization": "Proliance Surgeons, Inc.",
+      "reported_date": "2026-11-30",
+      "breach_dates": [
+        "2026-07-30"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633493",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "CA:2026-11-30:osaic-wealth-inc:2026-11-01|2026-11-09",
+      "jurisdiction": "CA",
+      "organization": "Osaic Wealth, Inc.",
+      "reported_date": "2026-11-30",
+      "breach_dates": [
+        "2026-11-01",
+        "2026-11-09"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633513",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-01"
+    },
+    {
+      "key": "CA:2026-11-27:700credit-llc:2026-10-28|2026-10-30",
+      "jurisdiction": "CA",
+      "organization": "700Credit, LLC",
+      "reported_date": "2026-11-27",
+      "breach_dates": [
+        "2026-10-28",
+        "2026-10-30"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633471",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-01"
+    },
+    {
       "key": "CA:2026-11-25:waldberg-inc-dba-the-refinery:2025-12-21|2026-10-20",
       "jurisdiction": "CA",
       "organization": "Waldberg, Inc. dba The Refinery",
@@ -49,6 +93,18 @@
       "first_seen": "2026-11-26"
     },
     {
+      "key": "CA:2026-11-25:mercadien-p-c-cpas:",
+      "jurisdiction": "CA",
+      "organization": "Mercadien, P.C. CPAs",
+      "reported_date": "2026-11-25",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633456",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-01"
+    },
+    {
       "key": "CA:2026-11-25:boston-scientific-corporation:2026-05-07|2026-05-12",
       "jurisdiction": "CA",
       "organization": "Boston Scientific Corporation",
@@ -62,6 +118,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633449",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-11-26"
+    },
+    {
+      "key": "CA:2026-11-25:anning-johnson-company:2026-10-09",
+      "jurisdiction": "CA",
+      "organization": "Anning Johnson Company",
+      "reported_date": "2026-11-25",
+      "breach_dates": [
+        "2026-10-09"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633454",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-01"
     },
     {
       "key": "CA:2026-11-24:teachers-on-reserve:2026-10-20",
