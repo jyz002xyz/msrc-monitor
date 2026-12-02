@@ -5,6 +5,20 @@
   },
   "filings": [
     {
+      "key": "CA:2026-11-30:ultra-clean-holdings-inc:2026-07-16",
+      "jurisdiction": "CA",
+      "organization": "Ultra Clean Holdings, Inc.",
+      "reported_date": "2026-11-30",
+      "breach_dates": [
+        "2026-07-16"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633583",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-02"
+    },
+    {
       "key": "CA:2026-11-30:proliance-surgeons-inc:2026-07-30",
       "jurisdiction": "CA",
       "organization": "Proliance Surgeons, Inc.",
