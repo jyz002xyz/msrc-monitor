@@ -684,6 +684,20 @@
           "url": "https://www.jaxa.jp/press/2026/11/20261124-2_j.html"
         }
       ]
+    },
+    {
+      "id": "2026-11-24-e",
+      "organization": "eスマート証券株式会社",
+      "type": "data_exposure",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-11-24",
+          "kind": "organization",
+          "source": "eスマート証券株式会社 の発表",
+          "url": "https://kabu.com/company/pressrelease/20261124_1.html"
+        }
+      ]
     }
   ]
 }
