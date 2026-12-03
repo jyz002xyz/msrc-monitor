@@ -5,6 +5,161 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-03:jewish-federation-of-the-greater-san-gabriel-and-pomona-valleys:2026-10-08|2026-10-15",
+      "jurisdiction": "CA",
+      "organization": "Jewish Federation of the Greater San Gabriel and Pomona Valleys",
+      "reported_date": "2026-12-03",
+      "breach_dates": [
+        "2026-10-08",
+        "2026-10-15"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633788",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-02:volt-information-sciences-inc:2026-06-19",
+      "jurisdiction": "CA",
+      "organization": "Volt Information Sciences, Inc.",
+      "reported_date": "2026-12-02",
+      "breach_dates": [
+        "2026-06-19"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633765",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-02:volt-information-sciences-inc:2026-05-19",
+      "jurisdiction": "CA",
+      "organization": "Volt Information Sciences, Inc.",
+      "reported_date": "2026-12-02",
+      "breach_dates": [
+        "2026-05-19"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633765",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-02:onbe-inc:2026-10-25",
+      "jurisdiction": "CA",
+      "organization": "Onbe Inc.",
+      "reported_date": "2026-12-02",
+      "breach_dates": [
+        "2026-10-25"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633753",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-02:enerflo-inc:2026-09-02",
+      "jurisdiction": "CA",
+      "organization": "Enerflo, Inc.",
+      "reported_date": "2026-12-02",
+      "breach_dates": [
+        "2026-09-02"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633758",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-02:dorsata-inc:2026-08-10|2026-08-12",
+      "jurisdiction": "CA",
+      "organization": "Dorsata, Inc.",
+      "reported_date": "2026-12-02",
+      "breach_dates": [
+        "2026-08-10",
+        "2026-08-12"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633772",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-02:7-eleven-inc:2026-04-08",
+      "jurisdiction": "CA",
+      "organization": "7-Eleven, Inc.",
+      "reported_date": "2026-12-02",
+      "breach_dates": [
+        "2026-04-08"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633728",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-01:fat-brands-inc:2026-04-10|2026-04-14",
+      "jurisdiction": "CA",
+      "organization": "FAT Brands, Inc.",
+      "reported_date": "2026-12-01",
+      "breach_dates": [
+        "2026-04-10",
+        "2026-04-14"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633683",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-01:embrace-inc-2redbeans:2026-11-04",
+      "jurisdiction": "CA",
+      "organization": "Embrace Inc. (2RedBeans)",
+      "reported_date": "2026-12-01",
+      "breach_dates": [
+        "2026-11-04"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633690",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-01:cibc-bank-usa:",
+      "jurisdiction": "CA",
+      "organization": "CIBC Bank USA",
+      "reported_date": "2026-12-01",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633620",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-01:california-state-employees-association:2026-08-22",
+      "jurisdiction": "CA",
+      "organization": "California State Employees Association",
+      "reported_date": "2026-12-01",
+      "breach_dates": [
+        "2026-08-22"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633638",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-03"
+    },
+    {
       "key": "CA:2026-11-30:ultra-clean-holdings-inc:2026-07-16",
       "jurisdiction": "CA",
       "organization": "Ultra Clean Holdings, Inc.",
