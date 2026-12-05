@@ -5,6 +5,21 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-04:maritz-holdings-inc:2026-10-05|2026-10-12",
+      "jurisdiction": "CA",
+      "organization": "Maritz Holdings, Inc.",
+      "reported_date": "2026-12-04",
+      "breach_dates": [
+        "2026-10-05",
+        "2026-10-12"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633907",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-05"
+    },
+    {
       "key": "CA:2026-12-03:jewish-federation-of-the-greater-san-gabriel-and-pomona-valleys:2026-10-08|2026-10-15",
       "jurisdiction": "CA",
       "organization": "Jewish Federation of the Greater San Gabriel and Pomona Valleys",
@@ -18,6 +33,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633788",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-03"
+    },
+    {
+      "key": "CA:2026-12-03:e-dating-for-free-inc-christiandatingforfree-com:2026-10-31",
+      "jurisdiction": "CA",
+      "organization": "E Dating For Free, Inc. (ChristianDatingForFree.com)",
+      "reported_date": "2026-12-03",
+      "breach_dates": [
+        "2026-10-31"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633868",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-05"
     },
     {
       "key": "CA:2026-12-02:volt-information-sciences-inc:2026-06-19",
@@ -216,6 +245,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633471",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-01"
+    },
+    {
+      "key": "WA:BreachA44182",
+      "jurisdiction": "WA",
+      "organization": "GoFundMe, Inc.",
+      "reported_date": "2026-11-25",
+      "breach_dates": [
+        "2026-10-10"
+      ],
+      "affected": 7045,
+      "data_types": "Name; Full Date of Birth",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44182.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-05"
     },
     {
       "key": "CA:2026-11-25:waldberg-inc-dba-the-refinery:2025-12-21|2026-10-20",
