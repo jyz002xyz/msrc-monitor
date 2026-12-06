@@ -698,6 +698,20 @@
           "url": "https://kabu.com/company/pressrelease/20261124_1.html"
         }
       ]
+    },
+    {
+      "id": "2026-12-04-glinet",
+      "organization": "GL.iNet",
+      "type": "unauthorized_access",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-12-04",
+          "kind": "organization",
+          "source": "GL.iNet の発表",
+          "url": "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+        }
+      ]
     }
   ]
 }
