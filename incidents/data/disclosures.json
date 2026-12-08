@@ -2,6 +2,24 @@
   "schema": 1,
   "incidents": [
     {
+      "key": "0000880266:2026-12-06",
+      "cik": "0000880266",
+      "company": "AGCO CORP /DE",
+      "report_date": "2026-12-06",
+      "statements": [
+        {
+          "adsh": "0001104659-26-135257",
+          "filing_date": "2026-12-07",
+          "form": "8-K",
+          "items": [
+            "1.05"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/880266/000110465926135257/0001104659-26-135257-index.htm",
+          "first_seen": "2026-12-08"
+        }
+      ]
+    },
+    {
       "key": "0002069604:2026-10-07",
       "cik": "0002069604",
       "company": "Park Dental Partners, Inc.",
