@@ -712,6 +712,20 @@
           "url": "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
         }
       ]
+    },
+    {
+      "id": "2026-11-27-gmo",
+      "organization": "GMOペパボ株式会社",
+      "type": "unauthorized_access",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-11-27",
+          "kind": "organization",
+          "source": "GMOペパボ株式会社 の発表",
+          "url": "https://flatt.tech/news/20261127_info"
+        }
+      ]
     }
   ]
 }
