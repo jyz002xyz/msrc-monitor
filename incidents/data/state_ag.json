@@ -5,6 +5,77 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-07:self-insured-services-company-llc-doing-business-as-benefit-coordinators-corporation:2026-10-21",
+      "jurisdiction": "CA",
+      "organization": "Self Insured Services Company, LLC doing business as Benefit Coordinators Corporation",
+      "reported_date": "2026-12-07",
+      "breach_dates": [
+        "2026-10-21"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633974",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "CA:2026-12-07:infoblox-inc-infoblox-federal-inc:2026-10-28",
+      "jurisdiction": "CA",
+      "organization": "Infoblox Inc. / Infoblox Federal, Inc.",
+      "reported_date": "2026-12-07",
+      "breach_dates": [
+        "2026-10-28"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633992",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "CA:2026-12-07:hoag-memorial-hospital-presbyterian:2026-10-08",
+      "jurisdiction": "CA",
+      "organization": "Hoag Memorial Hospital Presbyterian",
+      "reported_date": "2026-12-07",
+      "breach_dates": [
+        "2026-10-08"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634017",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "CA:2026-12-07:avant-llc:2026-04-08",
+      "jurisdiction": "CA",
+      "organization": "Avant, LLC",
+      "reported_date": "2026-12-07",
+      "breach_dates": [
+        "2026-04-08"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634041",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "CA:2026-12-04:oroville-hospital:2026-11-04|2026-11-05",
+      "jurisdiction": "CA",
+      "organization": "Oroville Hospital",
+      "reported_date": "2026-12-04",
+      "breach_dates": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633956",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-09"
+    },
+    {
       "key": "CA:2026-12-04:maritz-holdings-inc:2026-10-05|2026-10-12",
       "jurisdiction": "CA",
       "organization": "Maritz Holdings, Inc.",
@@ -18,6 +89,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633907",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-05"
+    },
+    {
+      "key": "CA:2026-12-04:hygiena-llc:2026-10-19",
+      "jurisdiction": "CA",
+      "organization": "Hygiena, LLC",
+      "reported_date": "2026-12-04",
+      "breach_dates": [
+        "2026-10-19"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633947",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-09"
     },
     {
       "key": "CA:2026-12-03:jewish-federation-of-the-greater-san-gabriel-and-pomona-valleys:2026-10-08|2026-10-15",
@@ -134,6 +219,20 @@
       "first_seen": "2026-12-03"
     },
     {
+      "key": "WA:BreachA44251",
+      "jurisdiction": "WA",
+      "organization": "Proliance Surgeons, Inc.,",
+      "reported_date": "2026-12-01",
+      "breach_dates": [
+        "2026-07-30"
+      ],
+      "affected": 1689801,
+      "data_types": "Name; Social Security Number; Full Date of Birth; Health Insurance Policy or ID Number; Medical Information; Protected Health Information owned or licensed by a HIPAA covered entity",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44251.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
       "key": "CA:2026-12-01:fat-brands-inc:2026-04-10|2026-04-14",
       "jurisdiction": "CA",
       "organization": "FAT Brands, Inc.",
@@ -189,6 +288,34 @@
       "first_seen": "2026-12-03"
     },
     {
+      "key": "WA:BreachA44244",
+      "jurisdiction": "WA",
+      "organization": "Giftly Inc.",
+      "reported_date": "2026-11-30",
+      "breach_dates": [
+        "2026-08-08"
+      ],
+      "affected": 2139,
+      "data_types": "Name; Full Date of Birth",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44244.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "WA:BreachA44235",
+      "jurisdiction": "WA",
+      "organization": "Osaic Wealth, Inc.",
+      "reported_date": "2026-11-30",
+      "breach_dates": [
+        "2026-11-01"
+      ],
+      "affected": 55131,
+      "data_types": "Name; Social Security Number; Financial & Banking Information",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44235.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
       "key": "CA:2026-11-30:ultra-clean-holdings-inc:2026-07-16",
       "jurisdiction": "CA",
       "organization": "Ultra Clean Holdings, Inc.",
@@ -230,6 +357,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633513",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-01"
+    },
+    {
+      "key": "WA:BreachA44205",
+      "jurisdiction": "WA",
+      "organization": "Northwest Montessori School",
+      "reported_date": "2026-11-28",
+      "breach_dates": [
+        "2026-10-29"
+      ],
+      "affected": 698,
+      "data_types": "Name; Social Security Number; Financial & Banking Information; Full Date of Birth; Health Insurance Policy or ID Number; Other",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44205.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
     },
     {
       "key": "CA:2026-11-27:700credit-llc:2026-10-28|2026-10-30",
@@ -346,6 +487,20 @@
       "first_seen": "2026-12-01"
     },
     {
+      "key": "WA:BreachA44147",
+      "jurisdiction": "WA",
+      "organization": "Best Egg (Barclays Bank Delaware)",
+      "reported_date": "2026-11-24",
+      "breach_dates": [
+        "2026-10-25"
+      ],
+      "affected": 15532,
+      "data_types": "Name; Social Security Number; Financial & Banking Information; Full Date of Birth; Username and Password/Security Question Answers",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44147.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
       "key": "CA:2026-11-24:teachers-on-reserve:2026-10-20",
       "jurisdiction": "CA",
       "organization": "Teachers On Reserve",
@@ -455,6 +610,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633138",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-11-21"
+    },
+    {
+      "key": "WA:BreachA43990",
+      "jurisdiction": "WA",
+      "organization": "SuccessfulMatch.com, Inc.",
+      "reported_date": "2026-11-18",
+      "breach_dates": [
+        "2026-10-18"
+      ],
+      "affected": 4457,
+      "data_types": "Name; Full Date of Birth; Username and Password/Security Question Answers; Email Address and Password/Security Question Answers; Other",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43990.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
     },
     {
       "key": "CA:2026-11-18:valley-family-health-care-inc:2026-03-07",
@@ -1542,6 +1711,20 @@
       "first_seen": "2026-11-10"
     },
     {
+      "key": "WA:BreachA43514",
+      "jurisdiction": "WA",
+      "organization": "Tradier Brokerage Inc.",
+      "reported_date": "2026-10-27",
+      "breach_dates": [
+        "2026-08-28"
+      ],
+      "affected": 2745,
+      "data_types": "Name; Social Security Number; Other",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43514.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
       "key": "CA:2026-10-27:tradier-brokerage-inc:2026-08-28",
       "jurisdiction": "CA",
       "organization": "Tradier Brokerage Inc.",
@@ -2105,6 +2288,20 @@
       "first_seen": "2026-10-15"
     },
     {
+      "key": "WA:BreachA43200",
+      "jurisdiction": "WA",
+      "organization": "Anup K. Deol, OD PS d/b/a Eye Care Center of Snohomish",
+      "reported_date": "2026-10-08",
+      "breach_dates": [
+        "2026-07-28"
+      ],
+      "affected": 2992,
+      "data_types": "Name; Full Date of Birth; Medical Information; Protected Health Information owned or licensed by a HIPAA covered entity",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43200.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
       "key": "CA:2026-10-07:alisal-union-schol-district:2026-05-20",
       "jurisdiction": "CA",
       "organization": "Alisal Union Schol District",
@@ -2117,6 +2314,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-630952",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-10-10"
+    },
+    {
+      "key": "WA:BreachA43162",
+      "jurisdiction": "WA",
+      "organization": "Cowlitz County",
+      "reported_date": "2026-10-06",
+      "breach_dates": [
+        "2026-09-29"
+      ],
+      "affected": 628,
+      "data_types": "Name; Social Security Number",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43162.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
     },
     {
       "key": "WA:BreachA43155",
@@ -2160,6 +2371,46 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-630848",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-10-06"
+    },
+    {
+      "key": "WA:BreachM25801",
+      "jurisdiction": "WA",
+      "organization": "Sheppard, Mullin, Richter & Hampton LLP",
+      "reported_date": "2026-10-02",
+      "breach_dates": [],
+      "affected": 677,
+      "data_types": "Social Security Number",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachM25801.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "WA:BreachA43131",
+      "jurisdiction": "WA",
+      "organization": "Carney Badley Spellman, PS",
+      "reported_date": "2026-10-02",
+      "breach_dates": [
+        "2026-03-18"
+      ],
+      "affected": 774,
+      "data_types": "Name; Social Security Number; Driver's License or Washington ID Card Number; Full Date of Birth; Student ID Number; Passport Number; Health Insurance Policy or ID Number; Medical Information; Biometric Data",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43131.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "key": "WA:BreachA43119",
+      "jurisdiction": "WA",
+      "organization": "City of Prosser",
+      "reported_date": "2026-10-02",
+      "breach_dates": [
+        "2026-08-10"
+      ],
+      "affected": 179,
+      "data_types": "Name; Social Security Number; Driver's License or Washington ID Card Number; Financial & Banking Information; Full Date of Birth; Unique Private Key (e.g. used to authenticate or sign an electronic record); Health Insurance Policy or ID Number; Medical Information; Biometric Data",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43119.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-09"
     },
     {
       "key": "CA:2026-10-02:sheppard-mullin-richter-hampton-llp:2026-08-31",
