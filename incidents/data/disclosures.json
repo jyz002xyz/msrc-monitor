@@ -20,6 +20,24 @@
       ]
     },
     {
+      "key": "0000315709:2026-12-02",
+      "cik": "0000315709",
+      "company": "INTERNATIONAL BANCSHARES CORP",
+      "report_date": "2026-12-02",
+      "statements": [
+        {
+          "adsh": "0001104659-26-135614",
+          "filing_date": "2026-12-08",
+          "form": "8-K",
+          "items": [
+            "1.05"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/0001104659-26-135614-index.htm",
+          "first_seen": "2026-12-09"
+        }
+      ]
+    },
+    {
       "key": "0002069604:2026-10-07",
       "cik": "0002069604",
       "company": "Park Dental Partners, Inc.",
