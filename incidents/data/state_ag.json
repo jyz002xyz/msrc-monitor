@@ -5,6 +5,35 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-09:workforce-business-services-inc:2026-09-24",
+      "jurisdiction": "CA",
+      "organization": "Workforce Business Services, Inc.",
+      "reported_date": "2026-12-09",
+      "breach_dates": [
+        "2026-09-24"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634103",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-10"
+    },
+    {
+      "key": "CA:2026-12-09:storer-transportation-services:2026-06-28|2026-07-07",
+      "jurisdiction": "CA",
+      "organization": "Storer Transportation Services",
+      "reported_date": "2026-12-09",
+      "breach_dates": [
+        "2026-06-28",
+        "2026-07-07"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634114",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-10"
+    },
+    {
       "key": "CA:2026-12-07:self-insured-services-company-llc-doing-business-as-benefit-coordinators-corporation:2026-10-21",
       "jurisdiction": "CA",
       "organization": "Self Insured Services Company, LLC doing business as Benefit Coordinators Corporation",
@@ -540,6 +569,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633397",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-11-26"
+    },
+    {
+      "key": "WA:BreachA44106",
+      "jurisdiction": "WA",
+      "organization": "US Dental and Medical Care",
+      "reported_date": "2026-11-23",
+      "breach_dates": [
+        "2026-09-02"
+      ],
+      "affected": 1,
+      "data_types": "Name; Social Security Number; Driver's License or Washington ID Card Number; Full Date of Birth; Health Insurance Policy or ID Number; Medical Information; Protected Health Information owned or licensed by a HIPAA covered entity",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44106.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-10"
     },
     {
       "key": "CA:2026-11-23:kern-county-behavioral-health-recovery-services:2026-01-19",
@@ -2120,6 +2163,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-631485",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-10-17"
+    },
+    {
+      "key": "WA:BreachA43314",
+      "jurisdiction": "WA",
+      "organization": "MLD Mortgage Inc. dba The Money Store",
+      "reported_date": "2026-10-15",
+      "breach_dates": [
+        "2026-09-08"
+      ],
+      "affected": 2397,
+      "data_types": "Name; Social Security Number; Driver's License or Washington ID Card Number; Financial & Banking Information; Full Date of Birth; Military ID Number; Passport Number; Medical Information",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43314.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-10"
     },
     {
       "key": "CA:2026-10-15:mld-mortgage-inc-dba-the-money-store:2026-09-08|2026-09-09",
