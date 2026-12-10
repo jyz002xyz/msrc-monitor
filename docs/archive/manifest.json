@@ -1,6 +1,15 @@
 {
   "months": [
     {
+      "month": "2026-11",
+      "subject": "2026-11",
+      "snapshot": "2026-11-12",
+      "counts": {
+        "cvrf": 1362,
+        "core": 1092
+      }
+    },
+    {
       "month": "2026-10",
       "subject": "2026-10",
       "snapshot": "2026-10-15",

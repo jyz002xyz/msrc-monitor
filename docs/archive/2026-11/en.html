@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The surge in vulnerability discovery by frontier AI — MSRC Vulnerability Trend Report</title>
+<meta name="robots" content="index,follow">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef0f3; color: #1a1a1a;
+  font-family: "Hiragino Sans", "Helvetica Neue", Arial, sans-serif; }
+.topbar { position: sticky; top: 0; z-index: 10; background: #1f3864; color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 18px; font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.topbar a { color: #fff; text-decoration: none; opacity: .92; }
+.topbar a:hover { opacity: 1; text-decoration: underline; }
+.topbar .nav a { margin-left: 16px; }
+.disclaimer { max-width: 840px; margin: 18px auto 0; padding: 12px 16px;
+  background: #fff7e6; border: 1px solid #f0c36d; border-left: 4px solid #d99b1c;
+  border-radius: 6px; font-size: 13px; line-height: 1.6; color: #5a4600; }
+.paper { max-width: 840px; margin: 20px auto 48px; background: #fff; padding: 40px 48px;
+  border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); overflow-x: auto; }
+.paper img { max-width: 100%; height: auto; }
+.paper table { max-width: 100%; border-collapse: collapse; }
+.footer { max-width: 840px; margin: 0 auto 40px; padding: 0 16px; font-size: 12px; color: #666;
+  text-align: center; line-height: 1.7; }
+@media (max-width: 640px) {
+  .paper { padding: 22px 16px; margin: 12px; }
+  .topbar { flex-direction: column; gap: 6px; align-items: flex-start; }
+}
+
+.topbar .nav { display: flex; flex-wrap: wrap; }
+.topbar .nav a { white-space: nowrap; }
+.about { max-width: 840px; margin: 0 auto 24px; padding: 14px 18px;
+  background: #eef3fb; border: 1px solid #c9dcf5; border-left: 4px solid #1f3864;
+  border-radius: 6px; color: #26364d; font-size: 13px; line-height: 1.7; }
+.about .h { font-weight: 700; }
+.about ul { margin: 8px 0 0; padding-left: 20px; }
+.about dl { margin: 10px 0 0; }
+.about dt { font-weight: 700; margin-top: 8px; }
+.about dd { margin: 2px 0 0 14px; }
+.about a { color: #1f3864; }
+@media (max-width: 640px) { .about { margin: 0 12px 20px; } }
+.correction { max-width: 840px; margin: 14px auto 0; padding: 12px 16px;
+  background: #fdf0ef; border: 1px solid #e9b7b2; border-left: 4px solid #b3453c;
+  border-radius: 6px; font-size: 13px; line-height: 1.7; color: #5c2b26; }
+.correction .h { font-weight: 700; }
+.correction a { color: #8f342d; }
+@media (max-width: 640px) { .correction { margin: 12px 12px 0; } }
+</style>
+</head>
+<body>
+<div style="background:#fff3cd;border-bottom:1px solid #ffe69c;color:#664d03;padding:8px 16px;font-size:13px;text-align:center">📄 アーカイブ版スナップショット（2026-11） / Archived snapshot (2026-11) — <a href="../../index.html" style="color:#664d03;font-weight:700">最新レポート / Latest</a> · <a href="../index.html" style="color:#664d03;font-weight:700">アーカイブ一覧 / All archives</a></div>
+<div class="topbar">
+  <a href="../../index.html">MSRC Vulnerability Trend Report</a>
+  <div class="nav"><a href="../../index.html">Home</a><a href="archive/index.html">Archive</a><a href="kev/index.html">Cross-vendor KEV/EPSS</a><a href="incidents/index.html">Disclosed incidents</a><a href="ja.html">日本語</a></div>
+</div>
+<div class="disclaimer">This report is for informational purposes only and does not constitute investment, legal, or security advice. Figures are machine-generated facts; interpretation is human analysis. Personal names are generalized to roles. See the Disclaimer section at the end.</div>
+
+<article class="paper">
+<p style="margin-top: 0.14in; margin-bottom: 0.04in; line-height: 100%">
+<font color="#595959"><font face="Arial, serif"><font size="2" style="font-size: 9pt">Technical
+report (machine-generated facts + human interpretation)</font></font></font></p>
+<p style="margin-bottom: 0.03in; line-height: 100%"><font color="#1f3864"><font face="Arial, serif"><font size="5" style="font-size: 17pt"><b>The
+surge in vulnerability discovery by frontier AI</b></font></font></font></p>
+<p style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-bottom: 0.11in; line-height: 100%">
+<font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 11pt">A
+situational analysis as of November 2026, with implications for
+practitioners</font></font></font></p>
+<p style="margin-bottom: 0.02in; line-height: 100%"><font color="#595959"><font face="Arial, serif"><font size="2" style="font-size: 9pt">Practitioners
+and decision-makers responsible for vulnerability and patch
+management</font></font></font></p>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#fbf3e2" style="background: #fbf3e2; border: 1px solid #bf9000; padding: 0.07in 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>About
+			this report's structure and dates</b></font></font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">This
+			report is composed by injecting human interpretation into a
+			factual record (figures, tables, charts) generated by an automated
+			monitoring script.</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">Fact
+			data acquired: 2026-11-12 (frozen as a snapshot)</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">Interpretation
+			(analysis) updated: 2026-11-12</font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 9pt">Note:
+			facts are automatic, interpretation is updated separately by a
+			human. If the two dates are far apart, the interpretation may not
+			reflect the latest facts.</font></font></p>
+		</td>
+	</tr>
+</table>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#fbf3e2" style="background: #fbf3e2; border: 1px solid #bf9000; padding: 0.07in 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>On
+			MSRC's after-the-fact revisions</b></font></font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">This
+			report is based on values finalized on 2026-11-12. MSRC revises
+			past months after the fact (e.g., June CVE 1281→1205), so
+			post-revision data may appear to give different results. Revision
+			records are retained separately.</font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 9pt">Figures
+			are as of the freeze (2026-11-12). MSRC sometimes publishes CVEs
+			for cloud services (Azure, Microsoft 365 online services, etc.)
+			together a little over a week after Patch Tuesday, so the counts
+			can rise after that. Any increase is covered in the next issue's
+			revision note.</font></font></p>
+		</td>
+	</tr>
+</table>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#e6f0e6" style="background: #e6f0e6; border: 1px solid #4f7a4f; padding: 0.07in 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>[Disclaimer
+			/ Sources]</b></font></font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">•
+			This report is an informal analysis by a hypothetical author
+			projecting a practitioner responsible for vulnerability response;
+			it is not the view of any specific individual or organization.</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">•
+			Fact data sources: Microsoft MSRC CVRF, CISA KEV, and other public
+			information.</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">•
+			The analysis is generated with AI (a large language model). Facts
+			are verified where possible, but accuracy and completeness are not
+			guaranteed. Confirm important judgments against primary sources.</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 9pt">•
+			Facts are auto-updated but interpretation is updated as needed;
+			the two dates may be far apart (see header).</font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 9pt">•
+			Freshness: the facts in this report are as of 2026-11-12. KEV and
+			PoC status change moment to moment; consult primary sources for
+			the latest.</font></font></p>
+		</td>
+	</tr>
+</table>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#e6f0e6" style="background: #e6f0e6; border: 1px solid #4f7a4f; padding: 0.07in 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>[Note
+			on neutrality]</b></font></font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 9pt">This
+			report's analysis is generated using Anthropic's AI (Claude). The
+			report refers to that company's Project Glasswing and the like,
+			but this is intended as neutral description based on public
+			information and does not endorse or advocate for any specific
+			company. Readers should consult primary sources and judge
+			independently.</font></font></p>
+		</td>
+	</tr>
+</table>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0.18in; margin-bottom: 0.1in">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>Executive
+summary</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">November
+2026's Patch Tuesday was smaller than October's. The full CVRF fell
+from 1,760 CVEs to 1,362, and core Microsoft from 1,419 to 1,092.
+Microsoft assigned all 1,092 core CVEs, and 1,091 of them were first
+published in the 10 November release.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Not
+everything fell with the count. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+heavy tier — updates that need change control — rose from 79 to
+95 in core, its highest since August.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Core Critical fell from 77 to 64. For the second month running, the
+count and the heavy tier moved in opposite directions.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>There
+is one zero-day this month (Microsoft's definition: exploited or
+publicly disclosed), and Microsoft flags it as exploited (confirmed
+exploitation).</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+It is rated Moderate, not Critical. CISA added the same CVE to the
+KEV catalog on release day (KEV retrieved 12 November).</font></font></p>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #2e5496; border-bottom: none; border-left: 1px solid #2e5496; border-right: 1px solid #2e5496; padding-top: 0.07in; padding-bottom: 0in; padding-left: 0.11in; padding-right: 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Conclusion
+			in one line</b></font></font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+			count fell; the heavy tier rose. Once again, the CVE count did not
+			track how heavy the month's patching is.</font></font></p>
+		</td>
+	</tr>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#eef2f8" style="background: #eef2f8; border-top: none; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #2e5496; padding-top: 0in; padding-bottom: 0.07in; padding-left: 0.11in; padding-right: 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Terms:
+			&quot;full CVRF&quot; and &quot;core Microsoft&quot;</b></font></font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Full
+			CVRF</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			— every CVE in MSRC's monthly document, including Edge/Chromium,
+			Azure Linux package advisories and Azure cloud advisories. Press
+			tallies differ because they cut this population differently.</font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Core
+			Microsoft</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			— the full CVRF minus CVEs whose affected products are </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>all</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			Azure Linux packages or </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>all</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			Edge/Chromium. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Azure
+			cloud advisories stay in core</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			(this month's twenty </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">azure_cloud</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			CVEs). A CVE whose affected products include any Microsoft product
+			also stays in core. The split works from product identifiers
+			(ProductIDs resolved to product names), not from CVE titles. This
+			month: 1,092 core and 270 excluded — </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>the
+			excluded side is 166 Edge/Chromium and 104 Azure Linux.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			Edge/Chromium advisories, absent last month, are back.</font></font></p>
+		</td>
+	</tr>
+</table>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0.18in; margin-bottom: 0.1in">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>Analysis:
+the count fell, and the heavy tier rose</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+total is down 22.6% on last month. This section looks at what core
+contains and at the measures that did not move with the count.</font></font></p>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="85*"/>
+	<col width="85*"/>
+	<col width="85*"/>
+	<thead>
+		<tr valign="top">
+			<td width="33%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<br/>
+
+				</p>
+			</td>
+			<td width="33%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>October
+				2026</b></font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>November
+				2026</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">All
+				CVEs</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1,760</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1,362</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Core
+				Microsoft</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1,419</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1,092</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Credited</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1,334</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1,077</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Critical
+				(all / core)</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">174
+				/ 77</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">69
+				/ 64</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Heavy
+				tier (T2+T3, core)</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">79</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">95</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Zero-days</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">3
+				(1 exploited, 2 publicly disclosed)</font></font></font></p>
+			</td>
+			<td width="33%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1
+				(exploited)</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Microsoft
+is the CNA (the organisation that assigned the CVE) for all 1,092
+core CVEs. Of these, 1,091 were first published in the 10 November
+release; the only earlier one, on 5 November, is an elevation of
+privilege in Entra Device Registration.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+excluded side fell from 341 to 270, and its make-up changed. Last
+month it was entirely Azure Linux; this month it is 166 Edge/Chromium
+(Chrome is the CNA for 165) and 104 Azure Linux.</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Confirmed
+exploited, but not Critical — five months running</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+month's single confirmed-exploited CVE is </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>CVE-2026-124194,
+a spoofing vulnerability in Microsoft Outlook</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">,
+rated Moderate. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>None
+of the month's 69 Critical CVEs is confirmed exploited.</b></font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">From
+July through November, every month had confirmed exploitation, and
+none of it was in a Critical CVE — five months running. May, by
+contrast, had one confirmed-exploited Critical. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>This
+does not mean Critical vulnerabilities do not get exploited.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+It means that a triage process that looks only at Critical would have
+missed every confirmed-exploited CVE in those five months. This
+month's is not even Important; it is Moderate.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">CISA
+also added the CVE to the KEV catalog on 10 November 2026 (KEV
+retrieved 12 November). </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>It
+is both flagged as exploited by Microsoft and listed in KEV.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+There is no publicly-disclosed-only zero-day this month.</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Count
+and weight: what did not move together</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+count fell, but the measures of how heavy the response is did not
+move with it.</font></font></p>
+<ul>
+	<li value="1"><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+	heavy tier (T2+T3, core) rose from 79 to 95.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	Its share of core went from 5.6% to 8.7%. At 95, it is the highest
+	since August (93 in September).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">By
+	product category, </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>SQL/Dynamics
+	accounts for 54 of the heavy tier, double last month's 27.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	Office went from 35 to 26 and Exchange from 7 to 9 (last month's
+	figures come from recounting the October freeze-time copy with this
+	month's classifier, v3).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Core
+	Critical fell from 77 to 64:</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	48 remote code execution and 16 elevation of privilege, 64 in all.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Critical
+	across the full CVRF fell from 174 to 69. Most of the fall is on the
+	excluded side, which last month held 97 Azure Linux Critical CVEs;
+	this month the excluded side has five Critical CVEs (four Chromium,
+	one CivetWeb).</font></font></p></li>
+</ul>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>A
+lower count does not mean a lighter deployment plan.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Last month the count was the highest and the heavy tier fell; this
+month the count fell and the heavy tier rose.</font></font></p>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0.18in; margin-bottom: 0.1in">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>Implications
+and recommended actions</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">These
+are recommendations drawn from this report's analysis, not settled
+regulatory requirements. Specific supervisory expectations should be
+confirmed against primary sources.</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>1.
+What to monitor (continued)</b></font></font></font></h3>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Do
+	not use the CVE count as a threat indicator. This month it fell
+	22.6% on last month, yet the heavy tier rose; last month it was the
+	other way round. For two months running, the count has not moved in
+	step with defensive load.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Track
+	the tier that needs change control instead. This month it rose from
+	79 to 95 in core, 54 of them SQL/Dynamics. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Even
+	a month with a smaller total can carry a heavier deployment plan
+	than the month before.</b></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>But
+	a count is not a measure of effort.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	Effort depends on how many products the updates span, and this
+	report does not measure that (the same limitation as last month).</font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>2.
+Decouple triage from the severity label (continued)</b></font></font></font></h3>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">None
+	of this month's 69 Critical CVEs is confirmed exploited; the one
+	confirmed-exploited CVE is Moderate. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>From
+	July to November, no confirmed-exploited CVE in any month was
+	Critical.</b></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">May,
+	on the other hand, did have a confirmed-exploited Critical. What the
+	five-month record shows is that the severity label itself is an
+	unreliable basis for prioritisation.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	alternative is unchanged: combine CISA KEV, EPSS and asset
+	reachability.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Check
+	the population before reading a Critical count.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	Of this month's 69 Critical CVEs across the full CVRF, five are on
+	the excluded side.</font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>3.
+Emergency patch SLA</b></font></font></font></h3>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+	month's confirmed-exploited CVE, CVE-2026-124194, was added to CISA
+	KEV on 10 November (KEV retrieved 12 November). Start deploying it
+	the same day. KEV sets a due date of 24 November (the deadline for
+	US federal agencies).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>According
+	to the vendor's CVSS vector,</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	the attack is network-based, needs no prior privileges and has low
+	complexity — </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>but
+	it requires user interaction.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	The impact is spoofing, with confidentiality impact rated High. The
+	CVSS base score is 6.5; six products are affected (Microsoft 365
+	Apps and Office LTSC 2021 and 2024).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	temporal Exploit Code Maturity metric is High (E:H), consistent with
+	the CVRF's exploitation entry (&quot;Exploitation Detected&quot;).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>A
+	Moderate rating and a 6.5 base score are the kind of values that a
+	severity or base-score cut-off pushes down the queue.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	Both Microsoft's exploitation flag and the KEV listing catch this
+	one.</font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>4.
+Check your own filter (continued)</b></font></font></font></h3>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Following
+	record 4 in the last issue (a zero-day that was only publicly
+	disclosed fell outside the matched set), </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>this
+	issue adds &quot;publicly disclosed&quot; to the conditions for the
+	KEV/EPSS matched set</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	(matching rule v3). With no publicly-disclosed-only zero-day this
+	month, the change brought no new CVE into the set.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+	month's matched set is 916 CVEs (1,164 last month). The
+	confirmed-exploited CVE is in it and was picked up as a new KEV
+	addition.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Some
+	CVEs in KEV still fall outside the set. CVE-2026-123158 (OpenSSH; an
+	Azure Linux advisory on the excluded side) is in this month's CVRF
+	and was added to CISA KEV on 9 November, but the CVRF has no
+	exploitation entry for it. Rated Important and uncredited, it meets
+	none of the matching conditions (confirmed exploited, publicly
+	disclosed, heavy tier, Critical, externally credited), so it does
+	not appear in the KEV table.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">When
+	you match external threat intelligence against your own estate,
+	check each month's numbers for </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>what
+	falls outside the set you are matching.</b></font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>5.
+Edge/Chromium auto-update (continued)</b></font></font></font></h3>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>This
+	month's CVRF carries 166 Edge/Chromium advisories</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	(none last month, 24 the month before), four of them Critical. This
+	report cannot say why the count swings.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	point stands regardless of the count. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Applications
+	that embed Electron/CEF (Teams, Slack, VS Code and others) do not
+	benefit from the browser's auto-update.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	Using an SBOM to find those dependencies remains necessary.</font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>6.
+Business continuity for AI dependence (continued)</b></font></font></font></h3>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Where
+	AI is built into a workflow, treat dependence on a top-tier model as
+	a business-continuity concern, and make model redundancy and
+	fallback the default.</font></font></p></li>
+</ul>
+<p style="margin-bottom: 0in; line-height: 100%"><br/>
+
+</p>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0in; margin-bottom: 0.1in; page-break-before: always">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>Primary-data
+breakdown — November 2026 Patch Tuesday</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">What
+follows tallies primary data from MSRC CVRF v3.0 (frozen snapshot,
+2026-11-12). Each population is shown twice: the full CVRF, and core
+Microsoft, </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>which
+excludes CVEs whose affected products are all Edge/Chromium or all
+Azure Linux</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">.
+</font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Azure
+cloud is not excluded</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+— this month's twenty </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">azure_cloud</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+CVEs sit in core. Figures and tables are generated from the state;
+the notes below give the key facts for each table.</font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Table
+1. By severity (two populations shown)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="65*"/>
+	<col width="54*"/>
+	<col width="36*"/>
+	<col width="65*"/>
+	<col width="36*"/>
+	<thead>
+		<tr valign="top">
+			<td width="25%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Severity</b></font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Full
+				CVRF</b></font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>(%)</b></font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Core
+				MS products</b></font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>(%)</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="25%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Critical</font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">69</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">5%</font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">64</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">6%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="25%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Important</font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1132</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">83%</font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1027</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">94%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="25%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Moderate</font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">113</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">8%</font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="25%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Low</font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">48</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">4%</font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="25%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Unrated</font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0%</font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="25%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Total</font></font></font></p>
+			</td>
+			<td width="21%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1362</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">100%</font></font></font></p>
+			</td>
+			<td width="25%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1092</font></font></font></p>
+			</td>
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">100%</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Table
+1 (by severity) — key point</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Critical
+fell from 174 to 69, and its share of the full CVRF from 9.9% to
+5.1%. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Of
+the 69, five are on the excluded side (four Chromium, one CivetWeb);
+core Critical is 64.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Core Critical fell from 77, though its share of core edged up from
+5.4% to 5.9%. The 64 are 48 remote code execution and 16 elevation of
+privilege, and </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>none
+of them is confirmed exploited.</b></font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Table
+2. By reboot class (the operational-workload axis)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="36*"/>
+	<col width="119*"/>
+	<col width="50*"/>
+	<col width="50*"/>
+	<thead>
+		<tr valign="top">
+			<td width="14%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Class</b></font></font></font></p>
+			</td>
+			<td width="46%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Description</b></font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Full
+				CVRF</b></font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Core
+				MS products</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">T3</font></font></font></p>
+			</td>
+			<td width="46%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Staged
+				rollout required (Boot/Crypto)</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">5</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">4</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="14%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">T2</font></font></font></p>
+			</td>
+			<td width="46%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Requires
+				change management / maintenance window</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">91</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">91</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="14%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">T0/T1</font></font></font></p>
+			</td>
+			<td width="46%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Auto-update
+				/ steady pipeline</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1266</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">997</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Table
+2 (by reboot class) — key point</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">T2
+and T3 together — the heavy tier — come to 95 in core (91 T2, 4
+T3), up from 79 last month. Against 42 in August, 93 in September and
+79 in October, that is the highest since August. Core shrank from
+1,419 to 1,092, so the share rose from 5.6% to 8.7%. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>In
+a month when the count fell, the heavy tier rose.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+By category, SQL/Dynamics is the largest, at 54. This report does not
+measure how many products those 95 span.</font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Table
+3. Finder major categories (full CVRF)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="82*"/>
+	<col width="33*"/>
+	<col width="30*"/>
+	<col width="112*"/>
+	<thead>
+		<tr valign="top">
+			<td width="32%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Category</b></font></font></font></p>
+			</td>
+			<td width="13%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Count</b></font></font></font></p>
+			</td>
+			<td width="12%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>(%)</b></font></font></font></p>
+			</td>
+			<td width="44%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Note</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="32%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Uncredited</font></font></font></p>
+			</td>
+			<td width="13%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">285</font></font></font></p>
+			</td>
+			<td width="12%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">21%</font></font></font></p>
+			</td>
+			<td width="44%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">May
+				include automation (not asserted)</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="32%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">External
+				researchers (named)</font></font></font></p>
+			</td>
+			<td width="13%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">859</font></font></font></p>
+			</td>
+			<td width="12%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">63%</font></font></font></p>
+			</td>
+			<td width="44%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Named
+				external finders</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="32%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Anonymous</font></font></font></p>
+			</td>
+			<td width="13%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">114</font></font></font></p>
+			</td>
+			<td width="12%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">8%</font></font></font></p>
+			</td>
+			<td width="44%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Self-identified
+				anonymous</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="32%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Internal
+				(with Microsoft etc.)</font></font></font></p>
+			</td>
+			<td width="13%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">52</font></font></font></p>
+			</td>
+			<td width="12%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">4%</font></font></font></p>
+			</td>
+			<td width="44%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Includes
+				Kugelblitz/MORSE/WARP/ACS</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="32%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Hash
+				identifier</font></font></font></p>
+			</td>
+			<td width="13%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">52</font></font></font></p>
+			</td>
+			<td width="12%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">4%</font></font></font></p>
+			</td>
+			<td width="44%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">MS-anonymized
+				identifier (identity unknown)</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Table
+3 (by discoverer bucket) — key point</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">External
+credits went from 1,000 to 859, uncredited CVEs from 426 to 285, and
+anonymous credits from 167 to 114. The uncredited share of the full
+CVRF went from 24.2% to 20.9%. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Every
+bucket fell along with the total, so no change in who is finding
+vulnerabilities can be read from this table.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+The fall is recorded as a fact and nothing more.</font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Table
+4. Finder breakdown of Critical vulnerabilities (aggregated, no
+names)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="98*"/>
+	<col width="49*"/>
+	<col width="108*"/>
+	<thead>
+		<tr valign="top">
+			<td width="38%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Discoverer</b></font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Critical
+				count</b></font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Tendency</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="38%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">External
+				researchers (named)</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">44</font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Majority
+				of Critical</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="38%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Anonymous</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">10</font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">—</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="38%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Uncredited</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">7</font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Possibly
+				automation (not asserted)</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="38%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Internal
+				(ACS/WARP/MORSE)</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">6</font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Few
+				(mainly Networking/Hyper-V)</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="38%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Hash
+				identifier</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">2</font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">—</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="38%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Kugelblitz
+				(Edge, ref.)</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="42%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Does
+				not appear in Critical (surface only)</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Counts
+only (no personal names stored in the fact data). The top rows are
+per-bucket and sum to the Critical total. The Kugelblitz row is a
+cross-cutting reference (not additive). Individual researcher names
+and CVE examples are given as prose in the interpretation.</i></font></font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Table
+4 (discoverers of Critical) — key point</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Critical
+CVEs without a credit went from 98 last month to 7, and their share
+of Critical from 56.3% to 10.1%. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Last
+month, 97 of the 98 were on the excluded side (Azure Linux). This
+month's seven are five on the excluded side and two in core.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+This table counts the full CVRF, so changes in excluded-side Critical
+show up directly in the uncredited row. As in earlier issues, the
+absence of a credit is not used to infer who found a vulnerability.</font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Table
+5. By product category (full CVRF)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="156*"/>
+	<col width="50*"/>
+	<col width="50*"/>
+	<thead>
+		<tr valign="top">
+			<td width="61%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Category</b></font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Count</b></font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>(%)</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Win
+				Services/Components</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">358</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">26%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Office/Word/Excel/PPT</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">200</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">15%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Edge/Chromium</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">166</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">12%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Kernel/Driver</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">161</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">12%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Azure
+				Linux (re-listing)</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">104</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">8%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Networking</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">86</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">6%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">SQL/Dynamics</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">54</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">4%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">.NET/Dev</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">52</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">4%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Graphics/Media</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">33</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Microsoft
+				(other)</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">33</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Auth/Identity</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">27</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">RDP/Remote</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">23</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Azure/Cloud</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">20</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Hyper-V/Virtual</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">18</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Other</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">14</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Exchange</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">9</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Boot/Crypto
+				(T3)</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">3</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="61%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">SharePoint</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1</font></font></font></p>
+			</td>
+			<td width="20%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0%</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Note:
+from this issue the product categories use classifier v3, which
+assigns Microsoft components that v2 left in 'Other' (e.g. HEVC, AD
+CS, WebDAV) to their categories. Counts compared with earlier issues
+(v2: Sep–Oct 2026) include moves caused only by the
+reclassification (October 2026 recounted under v3: Other 62 → 11).</i></font></font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Table
+5 (by product category) — key point</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>From
+this issue, the table uses classifier v3, and this month is v3's
+first data point.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+As the note under the table says, Microsoft components that v2 left
+in &quot;Other&quot; are now assigned to their categories. Set beside
+last issue's Table 5 (v2), part of any change would come from the
+reclassification alone. Against the October freeze-time copy
+recounted under v3, Edge/Chromium (0 → 166), Office (172 → 200)
+and SQL/Dynamics (27 → 54) rose, while Azure Linux (341 → 104),
+Windows services (485 → 358), kernel and drivers (276 → 161) and
+networking (148 → 86) fell. &quot;Other&quot; went from 11 to 14.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Do
+not compare it directly with Table 5 from August or earlier, or from
+September and October (v2).</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+The classifier version differs.</font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Appendix:
+an inventory of credits suggesting &quot;AI&quot;</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+credit name &quot;Kugelblitz&quot; appears 39 times in July, once in
+August, and zero times in September, October and November. It has
+never appeared on a Critical CVE.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+trend cannot be interpreted.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+All that can be said is that </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>the
+name has not appeared for three months running</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+credit string &quot;AI</font></font><font face="Arial"><span lang="zh-CN"><font face="Arial"><font size="2" style="font-size: 10pt">フィジカルインターフェイス二号機</font></font></span></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">&quot;,
+recorded in the August issue, appears 36 times this month. The frozen
+counts are 2 in June, 10 in July, 13 in August, 38 in September, 3 in
+October and 36 in November. All 36 this month are core and rated
+Important; none is Critical and none is confirmed exploited. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>This
+report does not say what it is.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+As in the August issue, all that can be said is that this is what the
+credit string says.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">One
+of the credits on this month's zero-day, CVE-2026-124194, is the
+string &quot;(researcher name) using Claude with Anthropic&quot;. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+use of AI (Claude) is stated in the credit string itself.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+The same string appears once in October as well. This report draws no
+inference from it about how the vulnerability was found or how much
+AI contributed; it records only what the string says.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+rule is unchanged: nothing is inferred about who or what is behind
+such a credit name. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>All
+that was counted is matches on a credit string.</b></font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<p style="margin-bottom: 0in; line-height: 100%"><br/>
+
+</p>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0in; margin-bottom: 0.1in; page-break-before: always">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>Comparison
+with historical data — the January–November 2026 trend</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Month-to-month
+comparison holds across four months, August to November. In all four,
+the population split is computed with the product-identifier
+classifier (v2), and each month was frozen at the same point after
+Patch Tuesday (two days after). July and earlier use a different
+classifier. That is why the &quot;core Microsoft&quot; column has
+been dropped from the trend table; every axis plotted below is
+independent of the classifier. Separately, Table 5's product
+categories move to a new version (v3) from this issue.</font></font></p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Trend
+table (only real numbers robust to acquisition lag)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="26*"/>
+	<col width="43*"/>
+	<col width="43*"/>
+	<col width="57*"/>
+	<col width="43*"/>
+	<col width="45*"/>
+	<thead>
+		<tr valign="top">
+			<td width="10%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Month</b></font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>CVE
+				full</b></font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Critical</b></font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Heavy(T2+T3)</b></font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Kugelblitz</b></font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Internal(MS)</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="10%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Jan</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">310</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">30</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">9</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">19</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Feb</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">169</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">12</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">19</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Mar</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">460</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">26</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">8</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">15</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Apr</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">737</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">41</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">34</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">33</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">May</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">991</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">52</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">19</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">28</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Jun</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1281</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">89</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">45</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">34</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Jul</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1150</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">67</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">34</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">39</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">109</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Aug</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">790</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">108</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">50</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">47</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Sep</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1186</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">119</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">94</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">61</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Oct</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1760</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">174</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">80</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">98</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="10%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Nov</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">1362</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">69</font></font></font></p>
+			</td>
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">96</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0</font></font></font></p>
+			</td>
+			<td width="17%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">52</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Note:
+the 'CVE core' (core Microsoft products) column is not shown. The
+population classifier changed to v2 (affected-product based) from
+2026-Aug, and placing v2 values in the same column as months frozen
+under v1 (title based) would render a change of classifier as a trend
+— an apparent collapse in core products. The current month's core
+breakdown is in the tables above, where only one classifier version
+is involved.</i></font></font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<p align="center" style="margin-top: 0.06in; margin-bottom: 0.04in; line-height: 100%">
+<img src="assets/en/report_en_html_ea855d3a.png" name="Image1" align="bottom" width="452" height="226" border="0"/>
+</p>
+<p align="center" style="margin-bottom: 0.11in; line-height: 100%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Fig
+1: Total CVE count trend (full CVRF)</i></font></font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Chart
+1 (total CVE count) — reading</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+month's 1,362 is below October's 1,760 and the second highest in the
+observation window. The curve tracks neither defensive load nor risk:
+this month the count fell, while the heavy tier on the core side
+rose.</font></font></p>
+<p align="center" style="margin-top: 0.06in; margin-bottom: 0.04in; line-height: 100%">
+<img src="assets/en/report_en_html_43ec8e80.png" name="Image2" align="bottom" width="452" height="226" border="0"/>
+</p>
+<p align="center" style="margin-bottom: 0.11in; line-height: 100%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Fig
+2: Critical count and heavy tier (T2+T3) trend</i></font></font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Chart
+2 (Critical and the heavy tier) — reading</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+two lines moved in opposite directions again — the reverse of last
+month.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Critical (full CVRF) fell from 174 to 69, and the heavy tier (full
+CVRF) rose from 80 to 96. Most of the fall in Critical comes from
+last month's 97 excluded-side CVEs not recurring. This chart plots
+the full CVRF, so changes in excluded-side Critical show up directly
+in the line.</font></font></p>
+<p align="center" style="margin-top: 0.06in; margin-bottom: 0.04in; line-height: 100%">
+<img src="assets/en/report_en_html_a120e4fa.png" name="Image3" align="bottom" width="452" height="226" border="0"/>
+</p>
+<p align="center" style="margin-bottom: 0.11in; line-height: 100%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Fig
+3: Monthly appearance of the credit &quot;Kugelblitz&quot;</i></font></font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Chart
+3 (Kugelblitz) — reading</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">After
+the July spike, one in August and zero from September to November.
+The shape of the curve says nothing about anyone's activity.</font></font></p>
+<p align="center" style="margin-top: 0.06in; margin-bottom: 0.04in; line-height: 100%">
+<img src="assets/en/report_en_html_ea813be1.png" name="Image4" align="bottom" width="452" height="226" border="0"/>
+</p>
+<p align="center" style="margin-bottom: 0.11in; line-height: 100%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Fig
+4: Internal (&quot;with Microsoft&quot;) credit count trend</i></font></font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Chart
+4 (internal discovery) — reading</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Microsoft
+internal-discovery credits fell from 98 to 52, and their share of all
+credited CVEs from 7.3% to 4.8%. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Count
+and share moved together.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+This chart plots the count.</font></font></p>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #2e5496; padding: 0.07in 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>What
+			the trend shows (summary)</b></font></font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+			total and Critical (full CVRF) fell from last month. The heavy
+			tier rose, to its highest since August.</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Last
+			month's high Critical count came from the excluded side (Azure
+			Linux), which did not recur. Core Critical fell too.</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt">&quot;Core
+			Microsoft&quot; can be compared from August to November. Table 5
+			uses v3 from this issue, a different version from earlier issues'
+			Table 5.</font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 10pt">Internal
+			discovery fell in both count and share. The chart plots the count.</font></font></p>
+		</td>
+	</tr>
+</table>
+<p style="margin-bottom: 0in; line-height: 100%"><br/>
+
+</p>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0in; margin-bottom: 0.1in; page-break-before: always">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>KEV
+/ EPSS — prioritizing immediate response</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#222222"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+following cross-references the target CVEs (T2/T3 ∨ Critical ∨
+external-researcher credit ∨ confirmed exploitation ∨ publicly
+disclosed) against CISA KEV and FIRST EPSS. KEV = a discrete fact of
+exploitation confirmed by CISA (the notification trigger; a separate
+source from Microsoft's own exploitation flag, which this report
+calls “confirmed exploitation”). EPSS = an estimate of
+exploitation probability (a point-in-time value, changes daily, for
+reference). No discoverer or causation is asserted from these
+numbers.</font></font></font></p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Immediate-response
+targets — listed in CISA KEV (as of 2026-11-12)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="55*"/>
+	<col width="80*"/>
+	<col width="38*"/>
+	<col width="38*"/>
+	<col width="45*"/>
+	<thead>
+		<tr valign="top">
+			<td width="22%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>CVE</b></font></font></font></p>
+			</td>
+			<td width="31%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Product</b></font></font></font></p>
+			</td>
+			<td width="15%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Severity</b></font></font></font></p>
+			</td>
+			<td width="15%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Reboot
+				class</b></font></font></font></p>
+			</td>
+			<td width="18%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>MS
+				exploited flag</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="22%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-124194</font></font></font></p>
+			</td>
+			<td width="31%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Microsoft
+				Outlook</font></font></font></p>
+			</td>
+			<td width="15%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Moderate</font></font></font></p>
+			</td>
+			<td width="15%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">T0/T1</font></font></font></p>
+			</td>
+			<td width="18%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Yes</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Note:
+“MS exploited flag” is the Exploited value in the CVRF
+(2026-11-12 frozen snapshot); Yes is what this report calls
+“confirmed exploitation”. It is a separate source from KEV
+listing (CISA's determination), and the two can disagree (a CVE can
+be in KEV while the flag is No). Where the text says “exploited”,
+it states which of the two it rests on.</i></font></font></font></p>
+<p style="margin-bottom: 0.06in; line-height: 100%"><br/>
+<br/>
+
+</p>
+<h2 class="western" style="margin-top: 0.14in; margin-bottom: 0.07in">
+<font color="#2e5496"><font face="Arial, serif"><font size="3" style="font-size: 11pt"><b>Top
+EPSS — estimated exploitation probability (as of 2026-11-10)</b></font></font></font></h2>
+<table width="100%" cellpadding="3" cellspacing="0">
+	<col width="66*"/>
+	<col width="95*"/>
+	<col width="48*"/>
+	<col width="48*"/>
+	<thead>
+		<tr valign="top">
+			<td width="26%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>CVE</b></font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Product
+				category</b></font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>EPSS</b></font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#1f3864" style="background: #1f3864; border-top: 1px solid #2e5496; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.04in 0.06in"><p>
+				<font color="#ffffff"><font face="Arial, serif"><font size="2" style="font-size: 9pt"><b>Percentile</b></font></font></font></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="26%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-109469</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Azure/Cloud</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0067</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">52.2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="26%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-124040</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Azure
+				Linux (re-listing)</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0051</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">44.2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="26%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-121035</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Edge/Chromium</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0044</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">38.8%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="26%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-121126</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Edge/Chromium</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0041</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">35.9%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="26%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-121203</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Edge/Chromium</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0037</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">31.2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="26%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-76024</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Edge/Chromium</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0026</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#ffffff" style="background: #ffffff; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #bbbbbb; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">18.2%</font></font></font></p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="26%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #2e5496; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">CVE-2026-99221</font></font></font></p>
+			</td>
+			<td width="37%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">Azure
+				Linux (re-listing)</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #bbbbbb; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">0.0018</font></font></font></p>
+			</td>
+			<td width="19%" bgcolor="#eef2f8" style="background: #eef2f8; border-top: 1px solid #bbbbbb; border-bottom: 1px solid #2e5496; border-left: 1px solid #bbbbbb; border-right: 1px solid #2e5496; padding: 0.03in 0.06in"><p>
+				<font color="#222222"><font face="Arial, serif"><font size="1" style="font-size: 8pt">7.3%</font></font></font></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Note:
+EPSS is updated daily and its values change. The table above is a
+point-in-time snapshot (as of 2026-11-10) and is not used as a
+standalone trend metric. Only KEV is used as a notification trigger
+(EPSS is not).</i></font></font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>Note:
+product names (KEV table) and product categories (EPSS table) are
+sourced from the CVRF (2026-11-12 frozen snapshot) — a separate
+source and point in time from KEV listing status and EPSS values.
+Categories use the same classification as Table 5. No discoverer or
+causation is asserted from these product names/categories.</i></font></font></font></p>
+<p style="margin-bottom: 0in; line-height: 100%"><br/>
+
+</p>
+<h1 class="western" style="border-top: none; border-bottom: 1px solid #2e5496; border-left: none; border-right: none; padding: 0in; margin-top: 0in; margin-bottom: 0.1in; page-break-before: always">
+<font color="#1f3864"><font face="Arial, serif"><font size="4" style="font-size: 14pt"><b>Appendix:
+method, sources, accountability record</b></font></font></font></h1>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+appendix records the process behind the conclusions, for
+reproducibility and accountability.</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>1.
+Purpose and questions</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+question carries over from last issue: what monthly vulnerability
+data can tell us about defensive load and actual risk. This issue
+also checked how the measures of weight moved when the count fell
+after last issue's high.</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>2.
+Sources</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+issue rests on primary data only and cites no press or secondary
+analysis.</font></font></p>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>MSRC
+	CVRF API v3.0</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	— monthly security updates as per-CVE structured data, including
+	acknowledgements, severity, exploitation status, affected products,
+	CVSS vectors and FAQs.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>CISA
+	KEV catalog</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	— the catalog of known exploited vulnerabilities, cross-checked
+	against this month's CVEs.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>FIRST
+	EPSS</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	— the estimated probability that exploitation activity will be
+	observed within 30 days.</font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>3.
+How the data was acquired</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Primary
+data was fetched in the acquisition environment and frozen two days
+after Patch Tuesday (07:18 on 12 November), the same interval as in
+August to October. </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>From
+this issue, copies of the CVRF and the KEV catalog as of the freeze
+are kept with the frozen figures</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+(a recount of the copy was confirmed to reproduce the frozen
+figures). Compared with the previous day's fetch (11 November, CVRF
+version 2026-11-10T08:00), core (1,092), core Critical (64), the
+heavy tier (95) and the single zero-day were unchanged. The total
+rose by twenty from 1,342; all twenty are on the excluded side (Azure
+Linux), and eighteen were first published on 11 November. Critical
+across the full CVRF rose by one from 68 (CivetWeb, CVE-2026-124040,
+excluded side). Credited rose by one (1,076 → 1,077). KEV was
+retrieved on the day of the freeze (12 November; catalog version
+2026.11.10). </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>EPSS
+scores are dated 2026-11-10, the latest FIRST had published at
+retrieval.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Most of the release's CVEs have no EPSS score yet (seven of the 916
+in the matched set have one).</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>4.
+Method, in sequence</b></font></font></font></h3>
+<ol>
+	<li value="1"><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Primary
+	data fetched two days after Patch Tuesday.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Compared
+	with the previous day's fetch: core, core Critical, the heavy tier
+	and the zero-day had not moved. The total rose by twenty on the
+	excluded side, and full-CVRF Critical and credited each moved by one
+	(section 3).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Frozen,
+	with copies of the CVRF and the KEV catalog as of the freeze.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">KEV
+	and EPSS retrieved for this month's matched set.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">For
+	the zero-day, the exploitation entry, CVSS vector and affected
+	products were read in the original CVRF.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">With
+	the heavy tier up, its breakdown by product category was checked.
+	For the comparison with last month, the October freeze-time copy was
+	recounted under this month's classifier (v3) (section 5, record 1).</font></font></p></li>
+</ol>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>5.
+Record of the work</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">For
+accountability, the judgements made and their grounds are recorded.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Record
+1: Table 5's classifier moves to v3.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Under v2, Microsoft component names resolved from product identifiers
+(HEVC, AD CS, WebDAV and others) matched no rule and stayed in
+&quot;Other&quot;. v3 assigns them to their categories. Recounting
+the October freeze-time copy (the same CVRF version as the frozen
+figures) under v3 takes &quot;Other&quot; from 62 to 11. On the
+recount, the copy's total, Critical and core Critical still match the
+frozen figures (1,760, 174, 77). </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+population split (core / excluded) stays at v2 and is unaffected by
+v3.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+This issue's core, Critical and heavy-tier counts use the same rules
+as earlier issues.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Record
+2: the matching rule moves to v3.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+Following last issue's record 4, &quot;publicly disclosed&quot; was
+added as a condition for the KEV/EPSS matched set. This month has no
+zero-day that is only publicly disclosed, and the change added no CVE
+to the set.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Continuation
+3: exploitation status within one document.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+The issue before last recorded that, among confirmed-exploited CVEs,
+the CVSS temporal metric agreed with Threats for some and not for
+others. This month's confirmed-exploited CVE (CVE-2026-124194) has
+Exploit Code Maturity High (E:H), consistent with Threats'
+&quot;Exploitation Detected&quot;. That makes a second month of
+agreement, but two agreeing cases are not enough to rely on the
+field. This report still derives its exploited flag from Threats.</font></font></p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Continuation
+4: do not tie a credit to an entity on circumstantial evidence.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+The July issue asserted that &quot;Kugelblitz&quot; was a particular
+in-house AI tool, and withdrew the claim after checking primary
+sources. That discipline holds. Nothing is claimed about activity
+stopping or continuing now that the name has been at zero for three
+months.</font></font></p>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>6.
+What the conclusions finally rest on, and their limits</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Grounds
+relied on (confidence: high)</b></font></font></p>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	frozen figures are a mechanical tally of primary data. Against the
+	day before, core, core Critical, the heavy tier and the zero-day are
+	confirmed unchanged (the total rose by twenty on the excluded side).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Copies
+	of the CVRF and the KEV catalog as of the freeze are kept, and
+	recounting the copy reproduces the frozen figures.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	population split is again based on product identifiers, with every
+	product identifier resolved (zero unresolved). The 270 excluded are
+	166 Edge/Chromium and 104 Azure Linux.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	preconditions for the confirmed-exploited CVE (network, no prior
+	privileges, user interaction required, low complexity) come from the
+	CVRF's CVSS vector. The KEV listing date and due date come from the
+	KEV catalog retrieved on the day of the freeze.</font></font></p></li>
+</ul>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Limits
+(confidence: unsettled / caution)</b></font></font></p>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Why
+	the heavy tier rose is not known.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	It is concentrated in SQL/Dynamics, but the CVRF does not say why.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+	heavy tier is counted, but how many products it spans is not
+	measured.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	A higher count cannot be read as more work.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>The
+	category comparison with last month uses the October copy recounted
+	under v3.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	It differs from last issue's Table 5 (v2).</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Why
+	the Edge/Chromium count swings so much from month to month is not
+	known.</b></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Actual
+	attacks and observed techniques for the confirmed-exploited CVE were
+	not checked.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	The preconditions are an assessment from the CVRF's CVSS vector, not
+	something observed in the field.</font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>EPSS
+	is as of 2026-11-10.</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	It changes daily, and most of the release's CVEs have no score yet.</font></font></p></li>
+</ul>
+<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.06in"><font color="#2e5496"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>7.
+How to reproduce</b></font></font></font></h3>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">This
+issue's figures can be reproduced with the collection and freeze
+tools in the public </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">msrc_monitor</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+repository (Python 3.12, network access to the MSRC API). MSRC
+revises past months after the fact, so identical values are not
+guaranteed; post-freeze revisions are recorded separately.</font></font></p>
+<ul>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Fetch
+	this month's primary data: </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">python
+	collect.py 2026-Nov</font></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Check
+	and freeze (a human runs the freeze; a month already frozen is
+	refused): </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">python
+	freeze_month.py 2026-Nov --dry-run</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">,
+	then </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">python
+	freeze_month.py 2026-Nov</font></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">KEV/EPSS
+	matching: </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">python
+	enrich.py 2026-Nov</font></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">Credit
+	tallies (per CVE, de-duplicated): see </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">credit_counts</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	/ </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">finder_bucket</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+	in </font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">state/2026-Nov.json</font></font></font></p></li>
+	<li><p style="margin-bottom: 0.06in; line-height: 115%"><font face="Arial, serif"><font size="2" style="font-size: 10pt">The
+	interpretation text lives per month under
+	</font></font><font color="#1f3864"><font face="Consolas, serif"><font size="2" style="font-size: 9pt">interpretation/&lt;year-month&gt;/</font></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">,
+	and a build cannot mix in another month's.</font></font></p></li>
+</ul>
+<table width="100%" cellpadding="7" cellspacing="0">
+	<col width="256*"/>
+	<tr>
+		<td width="100%" valign="top" bgcolor="#eef2f8" style="background: #eef2f8; border: 1px solid #2e5496; padding: 0.07in 0.11in"><p style="margin-bottom: 0.04in">
+			<font color="#1f3864"><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Confidence
+			tiers (how this report grades its claims)</b></font></font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt">[High]
+			The total fell from 1,760 to 1,362, and core from 1,419 to 1,092 /
+			the heavy tier (core) rose from 79 to 95, 54 of them SQL/Dynamics
+			/ core Critical fell from 77 to 64 / one confirmed-exploited CVE,
+			rated Moderate; none of the 69 Critical CVEs is confirmed
+			exploited / that CVE is also in KEV (added 10 November) / the
+			population split is based on product identifiers and fully
+			resolved</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt">[Medium]
+			The observation that, for five months running, months with
+			confirmed exploitation included no Critical CVE (</font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>one
+			or two such CVEs a month, and May did have a confirmed-exploited
+			Critical</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">)</font></font></p>
+			<p style="margin-bottom: 0.03in"><font face="Arial, serif"><font size="2" style="font-size: 10pt">[Unsettled]
+			Why the heavy tier rose / how many products the heavy tier spans /
+			why the Edge/Chromium count swings / why Kugelblitz is at zero</font></font></p>
+			<p><font face="Arial, serif"><font size="2" style="font-size: 10pt">[Caution]
+			</font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>Table
+			5 uses v3 from this issue, a different version from earlier
+			issues' Table 5</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			/ </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>the
+			matching rule is v3 from this issue (publicly disclosed added)</b></font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt">
+			/ </font></font><font face="Arial, serif"><font size="2" style="font-size: 10pt"><b>a
+			CVE in KEV sits outside the matched set (OpenSSH, excluded side)</b></font></font></p>
+		</td>
+	</tr>
+</table>
+<p style="border-top: 1px solid #2e5496; border-bottom: none; border-left: none; border-right: none; padding: 0in; margin-top: 0.08in; margin-bottom: 0.03in; line-height: 100%">
+<br/>
+<br/>
+
+</p>
+<p style="margin-bottom: 0.08in; line-height: 120%"><font color="#595959"><font face="Arial, serif"><font size="1" style="font-size: 8pt"><i>This
+report was produced through dialogue with an AI assistant (Claude).
+Primary data was acquired and executed in the acquisition
+environment, and the figures are based on those runs. The
+interpretation and analysis include AI contribution; independent
+verification against primary sources is recommended before relying on
+it for important decisions.</i></font></font></font></p>
+
+</article>
+<div class="about"><div class="h">About this data</div><ul><li>What this is: the monthly MSRC vulnerability trend report. The facts are compiled by machine from Microsoft's CVRF data; the interpretation is written by a human.</li><li>Update frequency: monthly, on the Patch Tuesday cycle. Each edition is frozen as a snapshot of the data as it was fetched and is not regenerated afterwards, so its figures stay as published. The month it covers and the date the data was fetched are stated in the report itself — they are two different dates.</li><li>Revisions: Microsoft sometimes revises a past month's data after publication. This edition is left exactly as published; earlier editions, and any note recording such a revision, are in the <a href="archive/index.html">archive</a>.</li></ul><div class="h" style="margin-top:12px">Terms</div><dl><dt>CVRF</dt><dd>The machine-readable vulnerability feed Microsoft publishes each month (MSRC CVRF v3.0) — this report's primary data.</dd><dt>Full CVRF / core Microsoft (re-listings)</dt><dd>“Full CVRF” is every CVE record the feed returns for a month, which mixes in Edge/Chromium (fixed by Google and re-listed by Microsoft), Mariner (Azure Linux) and Azure cloud services. “Core Microsoft” is the same month with those re-listings excluded. The two populations are reported side by side.</dd><dt>Zero-day</dt><dd>In this report, a CVE that Microsoft's data flags as exploited, or as publicly disclosed, or both.</dd><dt>Confirmed exploitation</dt><dd>Microsoft's own exploitation flag is set for that CVE. This is a separate source from CISA KEV, and the two can disagree in either direction.</dd><dt>KEV</dt><dd>CISA's Known Exploited Vulnerabilities Catalog — vulnerabilities CISA has confirmed as exploited. Cross-vendor listings are recorded in the Cross-vendor KEV/EPSS section of this site.</dd><dt>EPSS</dt><dd>The probability that exploitation activity will be observed within 30 days (0 to 1). It is not a severity score.</dd></dl></div>
+<div class="footer">
+  <a href="../../index.html">Home</a> ·
+  <a href="ja.html">日本語</a><br>
+  Generated from the approved report artifact. Facts are machine-generated; interpretation is human.
+</div>
+</body>
+</html>
