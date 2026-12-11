@@ -5,6 +5,35 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-10:pyramid-advisors-limited-partnership-d-b-a-pyramid-global-hospitality:2025-08-13",
+      "jurisdiction": "CA",
+      "organization": "Pyramid Advisors Limited Partnership d/b/a Pyramid Global Hospitality",
+      "reported_date": "2026-12-10",
+      "breach_dates": [
+        "2025-08-13"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634159",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-11"
+    },
+    {
+      "key": "CA:2026-12-10:cleverbridge-inc-cleverbridge:2026-11-01|2026-11-04",
+      "jurisdiction": "CA",
+      "organization": "Cleverbridge Inc. (Cleverbridge)",
+      "reported_date": "2026-12-10",
+      "breach_dates": [
+        "2026-11-01",
+        "2026-11-04"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634150",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-11"
+    },
+    {
       "key": "CA:2026-12-09:workforce-business-services-inc:2026-09-24",
       "jurisdiction": "CA",
       "organization": "Workforce Business Services, Inc.",
