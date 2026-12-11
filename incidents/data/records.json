@@ -726,6 +726,20 @@
           "url": "https://flatt.tech/news/20261127_info"
         }
       ]
+    },
+    {
+      "id": "2026-11-30-jp-2a1739fe73",
+      "organization": "株式会社アイ・エス・ビー",
+      "type": "unauthorized_access",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-11-30",
+          "kind": "organization",
+          "source": "株式会社アイ・エス・ビー の発表",
+          "url": "https://www.isb.co.jp/newsroom/general-news/release20261130/"
+        }
+      ]
     }
   ]
 }
