@@ -5,6 +5,90 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-11:ncd-agency-llc:2026-07-15",
+      "jurisdiction": "CA",
+      "organization": "NCD Agency LLC",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-07-15"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634261",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-11:kirkland-ellis-llp:2026-10-05",
+      "jurisdiction": "CA",
+      "organization": "Kirkland & Ellis LLP",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-10-05"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634222",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-11:graphic-packaging-international-gpi:2026-11-26",
+      "jurisdiction": "CA",
+      "organization": "Graphic Packaging International (GPI)",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-11-26"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634277",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-11:deloitte-llp:2026-09-21",
+      "jurisdiction": "CA",
+      "organization": "Deloitte LLP",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-09-21"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-11:binti-inc:2026-08-10",
+      "jurisdiction": "CA",
+      "organization": "Binti, Inc.",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-08-10"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634179",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-11:abbott-cancer-diagnostics-formerly-known-as-exact-sciences:2026-06-19",
+      "jurisdiction": "CA",
+      "organization": "Abbott Cancer Diagnostics (formerly known as Exact Sciences)",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-06-19"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634188",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
       "key": "CA:2026-12-10:pyramid-advisors-limited-partnership-d-b-a-pyramid-global-hospitality:2025-08-13",
       "jurisdiction": "CA",
       "organization": "Pyramid Advisors Limited Partnership d/b/a Pyramid Global Hospitality",
@@ -17,6 +101,34 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634159",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-11"
+    },
+    {
+      "key": "CA:2026-12-10:onbe-inc:2026-10-25",
+      "jurisdiction": "CA",
+      "organization": "Onbe Inc.",
+      "reported_date": "2026-12-10",
+      "breach_dates": [
+        "2026-10-25"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634174",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-10:compunnel-inc:2026-07-23",
+      "jurisdiction": "CA",
+      "organization": "Compunnel, Inc.",
+      "reported_date": "2026-12-10",
+      "breach_dates": [
+        "2026-07-23"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634177",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-12"
     },
     {
       "key": "CA:2026-12-10:cleverbridge-inc-cleverbridge:2026-11-01|2026-11-04",
