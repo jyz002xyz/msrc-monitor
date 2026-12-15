@@ -5,6 +5,35 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-14:2428392-inc-dba-fye:2026-09-26|2026-10-11",
+      "jurisdiction": "CA",
+      "organization": "2428392, Inc. dba FYE",
+      "reported_date": "2026-12-14",
+      "breach_dates": [
+        "2026-09-26",
+        "2026-10-11"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634326",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-15"
+    },
+    {
+      "key": "CA:2026-12-11:opn-healthcare-inc:2026-06-03",
+      "jurisdiction": "CA",
+      "organization": "OPN Healthcare, Inc.",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-06-03"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-15"
+    },
+    {
       "key": "CA:2026-12-11:ncd-agency-llc:2026-07-15",
       "jurisdiction": "CA",
       "organization": "NCD Agency LLC",
@@ -19,6 +48,18 @@
       "first_seen": "2026-12-12"
     },
     {
+      "key": "CA:2026-12-11:mercadien-p-c-cpas:",
+      "jurisdiction": "CA",
+      "organization": "Mercadien, P.C. CPAs",
+      "reported_date": "2026-12-11",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-15"
+    },
+    {
       "key": "CA:2026-12-11:kirkland-ellis-llp:2026-10-05",
       "jurisdiction": "CA",
       "organization": "Kirkland & Ellis LLP",
@@ -31,6 +72,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634222",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-12"
+    },
+    {
+      "key": "CA:2026-12-11:jiva-health:2026-07-24",
+      "jurisdiction": "CA",
+      "organization": "Jiva Health",
+      "reported_date": "2026-12-11",
+      "breach_dates": [
+        "2026-07-24"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-15"
     },
     {
       "key": "CA:2026-12-11:graphic-packaging-international-gpi:2026-11-26",
