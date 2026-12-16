@@ -740,6 +740,20 @@
           "url": "https://www.isb.co.jp/newsroom/general-news/release20261130/"
         }
       ]
+    },
+    {
+      "id": "2026-12-15-trendmicro",
+      "organization": "Trend Micro",
+      "type": "ransomware",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-12-15",
+          "kind": "organization",
+          "source": "Trend Micro の発表",
+          "url": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html"
+        }
+      ]
     }
   ]
 }
