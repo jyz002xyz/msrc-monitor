@@ -5,6 +5,74 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-15:swatch-group:2026-11-27",
+      "jurisdiction": "CA",
+      "organization": "Swatch Group",
+      "reported_date": "2026-12-15",
+      "breach_dates": [
+        "2026-11-27"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-16"
+    },
+    {
+      "key": "CA:2026-12-15:sound-inpatient-physicians-inc:2026-06-15",
+      "jurisdiction": "CA",
+      "organization": "Sound Inpatient Physicians, Inc.",
+      "reported_date": "2026-12-15",
+      "breach_dates": [
+        "2026-06-15"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634419",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-16"
+    },
+    {
+      "key": "CA:2026-12-15:morrison-forester-llp:",
+      "jurisdiction": "CA",
+      "organization": "Morrison & Forester LLP",
+      "reported_date": "2026-12-15",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634405",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-16"
+    },
+    {
+      "key": "CA:2026-12-14:mutual-of-omaha-insurance-company:2026-10-30",
+      "jurisdiction": "CA",
+      "organization": "Mutual of Omaha Insurance Company",
+      "reported_date": "2026-12-14",
+      "breach_dates": [
+        "2026-10-30"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634355",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-16"
+    },
+    {
+      "key": "CA:2026-12-14:crivello-corp-d-b-a-lindy:2026-11-07",
+      "jurisdiction": "CA",
+      "organization": "Crivello Corp d/b/a Lindy",
+      "reported_date": "2026-12-14",
+      "breach_dates": [
+        "2026-11-07"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634353",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-16"
+    },
+    {
       "key": "CA:2026-12-14:2428392-inc-dba-fye:2026-09-26|2026-10-11",
       "jurisdiction": "CA",
       "organization": "2428392, Inc. dba FYE",
