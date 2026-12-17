@@ -5,6 +5,35 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-16:enara-health-inc:2026-09-10",
+      "jurisdiction": "CA",
+      "organization": "Enara Health, Inc.",
+      "reported_date": "2026-12-16",
+      "breach_dates": [
+        "2026-09-10"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634586",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "key": "CA:2026-12-16:designmodo-inc:2026-11-01|2026-11-30",
+      "jurisdiction": "CA",
+      "organization": "Designmodo Inc.",
+      "reported_date": "2026-12-16",
+      "breach_dates": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-17"
+    },
+    {
       "key": "CA:2026-12-15:swatch-group:2026-11-27",
       "jurisdiction": "CA",
       "organization": "Swatch Group",
