@@ -5,6 +5,75 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-17:yazio-gmbh:2026-11-15|2026-11-16",
+      "jurisdiction": "CA",
+      "organization": "YAZIO GmbH",
+      "reported_date": "2026-12-17",
+      "breach_dates": [
+        "2026-11-15",
+        "2026-11-16"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634656",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-18"
+    },
+    {
+      "key": "CA:2026-12-17:melaleuca-inc:",
+      "jurisdiction": "CA",
+      "organization": "Melaleuca, Inc.",
+      "reported_date": "2026-12-17",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634645",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-18"
+    },
+    {
+      "key": "CA:2026-12-17:managed-care-inc-and-senior-care-options-inc:2026-05-13|2026-09-24",
+      "jurisdiction": "CA",
+      "organization": "Managed Care Inc. and Senior Care Options Inc.",
+      "reported_date": "2026-12-17",
+      "breach_dates": [
+        "2026-05-13",
+        "2026-09-24"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634648",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-18"
+    },
+    {
+      "key": "CA:2026-12-17:logan-university:",
+      "jurisdiction": "CA",
+      "organization": "Logan University",
+      "reported_date": "2026-12-17",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634651",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-18"
+    },
+    {
+      "key": "CA:2026-12-17:iso-claims-services-inc:2026-07-30|2026-11-04",
+      "jurisdiction": "CA",
+      "organization": "ISO Claims Services, Inc.",
+      "reported_date": "2026-12-17",
+      "breach_dates": [
+        "2026-07-30",
+        "2026-11-04"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634653",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-18"
+    },
+    {
       "key": "CA:2026-12-16:enara-health-inc:2026-09-10",
       "jurisdiction": "CA",
       "organization": "Enara Health, Inc.",
