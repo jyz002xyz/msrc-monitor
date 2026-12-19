@@ -5,6 +5,134 @@
   },
   "filings": [
     {
+      "key": "CA:2026-12-18:wild-health-llc:2026-10-03",
+      "jurisdiction": "CA",
+      "organization": "Wild Health, LLC",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-10-03"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634745",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:too-lost-llc:2026-11-02",
+      "jurisdiction": "CA",
+      "organization": "Too Lost LLC",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-11-02"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634744",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:the-whiting-turner-contracting-company:2026-11-12",
+      "jurisdiction": "CA",
+      "organization": "The Whiting-Turner Contracting Company",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-11-12"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634730",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:star-and-crescent-boat-company:2026-10-27",
+      "jurisdiction": "CA",
+      "organization": "Star and Crescent Boat Company",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-10-27"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634757",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:quest-diagnostics-incorporated:2026-10-12",
+      "jurisdiction": "CA",
+      "organization": "Quest Diagnostics Incorporated",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-10-12"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634693",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:paradigm-press-llc:2026-08-15",
+      "jurisdiction": "CA",
+      "organization": "Paradigm Press, LLC",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-08-15"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634667",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:papa-inc:2026-10-02|2026-10-03",
+      "jurisdiction": "CA",
+      "organization": "Papa, Inc.",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-10-02",
+        "2026-10-03"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634735",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:orange-county-head-start-inc:2025-05-06",
+      "jurisdiction": "CA",
+      "organization": "Orange County Head Start, Inc.",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2025-05-06"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634743",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:coinbase-inc:2026-10-19|2026-11-25",
+      "jurisdiction": "CA",
+      "organization": "Coinbase, Inc.",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-10-19",
+        "2026-11-25"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634701",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
+    },
+    {
       "key": "CA:2026-12-17:yazio-gmbh:2026-11-15|2026-11-16",
       "jurisdiction": "CA",
       "organization": "YAZIO GmbH",
@@ -18,6 +146,21 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634656",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-18"
+    },
+    {
+      "key": "CA:2026-12-17:scripps-health:2026-08-13|2026-08-14",
+      "jurisdiction": "CA",
+      "organization": "Scripps Health",
+      "reported_date": "2026-12-17",
+      "breach_dates": [
+        "2026-08-13",
+        "2026-08-14"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634657",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
     },
     {
       "key": "CA:2026-12-17:melaleuca-inc:",
@@ -57,6 +200,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634651",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-18"
+    },
+    {
+      "key": "CA:2026-12-17:leafwell-inc:2026-08-10",
+      "jurisdiction": "CA",
+      "organization": "Leafwell, Inc.",
+      "reported_date": "2026-12-17",
+      "breach_dates": [
+        "2026-08-10"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634659",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
     },
     {
       "key": "CA:2026-12-17:iso-claims-services-inc:2026-07-30|2026-11-04",
@@ -101,6 +258,18 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-17"
+    },
+    {
+      "key": "CA:2026-12-15:voya-financial-advisors-inc:",
+      "jurisdiction": "CA",
+      "organization": "Voya Financial Advisors, Inc.",
+      "reported_date": "2026-12-15",
+      "breach_dates": [],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-19"
     },
     {
       "key": "CA:2026-12-15:swatch-group:2026-11-27",
