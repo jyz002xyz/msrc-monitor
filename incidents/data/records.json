@@ -754,6 +754,20 @@
           "url": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html"
         }
       ]
+    },
+    {
+      "id": "2026-12-17-konami",
+      "organization": "Konami",
+      "type": "ransomware",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-12-17",
+          "kind": "organization",
+          "source": "Konami の発表",
+          "url": "https://www.konami.com/games/corporate/ja/news/notice/20261217/"
+        }
+      ]
     }
   ]
 }
