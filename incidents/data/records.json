@@ -768,6 +768,20 @@
           "url": "https://www.konami.com/games/corporate/ja/news/notice/20261217/"
         }
       ]
+    },
+    {
+      "id": "2026-12-17-jp-789833db60",
+      "organization": "ドコモ",
+      "type": "undisclosed",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-12-17",
+          "kind": "organization",
+          "source": "ドコモ の発表",
+          "url": "https://www.docomo.ne.jp/info/news_release/2026/12/17_00.html"
+        }
+      ]
     }
   ]
 }
