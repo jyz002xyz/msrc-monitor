@@ -782,6 +782,20 @@
           "url": "https://www.docomo.ne.jp/info/news_release/2026/12/17_00.html"
         }
       ]
+    },
+    {
+      "id": "2026-12-22-casio",
+      "organization": "Casio",
+      "type": "ransomware",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-12-22",
+          "kind": "organization",
+          "source": "Casio の発表",
+          "url": "https://www.casio.co.jp/release/2026/1222-yotpo/"
+        }
+      ]
     }
   ]
 }
