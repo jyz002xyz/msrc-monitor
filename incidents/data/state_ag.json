@@ -5,6 +5,78 @@
   },
   "filings": [
     {
+      "key": "WA:BreachA44621",
+      "jurisdiction": "WA",
+      "organization": "Vagaro",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-10-23"
+      ],
+      "affected": 71910,
+      "data_types": "Name; Full Date of Birth; Username and Password/Security Question Answers",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-24"
+    },
+    {
+      "key": "CA:2026-12-21:benefitfocus-inc:2026-06-15",
+      "jurisdiction": "CA",
+      "organization": "Benefitfocus, Inc.",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-06-15"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634792",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-24"
+    },
+    {
+      "key": "CA:2026-12-21:aldrich-services-llp:2026-08-22|2026-08-23",
+      "jurisdiction": "CA",
+      "organization": "Aldrich Services LLP",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-08-22",
+        "2026-08-23"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634788",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-24"
+    },
+    {
+      "key": "CA:2026-12-19:payway-inc:2026-11-13|2026-11-19",
+      "jurisdiction": "CA",
+      "organization": "Payway, Inc.",
+      "reported_date": "2026-12-19",
+      "breach_dates": [
+        "2026-11-13",
+        "2026-11-19"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634770",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-24"
+    },
+    {
+      "key": "WA:BreachA44579",
+      "jurisdiction": "WA",
+      "organization": "Consumer Portfolio Services, Inc.",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-11-12"
+      ],
+      "affected": 71185,
+      "data_types": "Name; Full Date of Birth",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44579.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-24"
+    },
+    {
       "key": "CA:2026-12-18:wild-health-llc:2026-10-03",
       "jurisdiction": "CA",
       "organization": "Wild Health, LLC",
@@ -17,6 +89,21 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634745",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-19"
+    },
+    {
+      "key": "CA:2026-12-18:wedevote-bible-fellowship:2026-12-06|2026-12-07",
+      "jurisdiction": "CA",
+      "organization": "WeDevote Bible Fellowship",
+      "reported_date": "2026-12-18",
+      "breach_dates": [
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634762",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2026-12-24"
     },
     {
       "key": "CA:2026-12-18:too-lost-llc:2026-11-02",
@@ -258,6 +345,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-17"
+    },
+    {
+      "key": "WA:BreachA44515",
+      "jurisdiction": "WA",
+      "organization": "Guitar Center, Inc.",
+      "reported_date": "2026-12-15",
+      "breach_dates": [
+        "2026-11-27"
+      ],
+      "affected": 117924,
+      "data_types": "Name; Financial & Banking Information; Other",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44515.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-24"
     },
     {
       "key": "CA:2026-12-15:voya-financial-advisors-inc:",
@@ -563,6 +664,20 @@
       "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634114",
       "source_url": "https://oag.ca.gov/privacy/databreach/list",
       "first_seen": "2026-12-10"
+    },
+    {
+      "key": "WA:BreachA44371",
+      "jurisdiction": "WA",
+      "organization": "Avant, LLC",
+      "reported_date": "2026-12-07",
+      "breach_dates": [
+        "2026-04-08"
+      ],
+      "affected": 596917,
+      "data_types": "Name; Social Security Number; Driver's License or Washington ID Card Number; Financial & Banking Information; Full Date of Birth; Passport Number; Other",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44371.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-24"
     },
     {
       "key": "CA:2026-12-07:self-insured-services-company-llc-doing-business-as-benefit-coordinators-corporation:2026-10-21",
@@ -2888,6 +3003,20 @@
       "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43200.pdf",
       "source_url": "https://www.atg.wa.gov/data-breach-notifications",
       "first_seen": "2026-12-09"
+    },
+    {
+      "key": "WA:BreachA43186",
+      "jurisdiction": "WA",
+      "organization": "Hasbro Inc.",
+      "reported_date": "2026-10-07",
+      "breach_dates": [
+        "2026-03-27"
+      ],
+      "affected": 710,
+      "data_types": "Name; Social Security Number; Driver's License or Washington ID Card Number; Financial & Banking Information; Full Date of Birth; Unique Private Key (e.g. used to authenticate or sign an electronic record); Username and Password/Security Question Answers; Email Address and Password/Security Question Answers",
+      "notice_url": "https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA43186.pdf",
+      "source_url": "https://www.atg.wa.gov/data-breach-notifications",
+      "first_seen": "2026-12-24"
     },
     {
       "key": "CA:2026-10-07:alisal-union-schol-district:2026-05-20",
