@@ -796,6 +796,20 @@
           "url": "https://www.casio.co.jp/release/2026/1222-yotpo/"
         }
       ]
+    },
+    {
+      "id": "2026-12-14-jp-d784f4a31b",
+      "organization": "株式会社ハンコヤドットコム",
+      "type": "unauthorized_access",
+      "recorded_by": "detector",
+      "statements": [
+        {
+          "date": "2026-12-14",
+          "kind": "organization",
+          "source": "株式会社ハンコヤドットコム の発表",
+          "url": "https://www.hankoya.org/contents/press/20261214.html"
+        }
+      ]
     }
   ]
 }
