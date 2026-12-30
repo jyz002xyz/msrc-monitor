@@ -2,6 +2,24 @@
   "schema": 1,
   "incidents": [
     {
+      "key": "0001652044:2026-12-24",
+      "cik": "0001652044",
+      "company": "Alphabet Inc.",
+      "report_date": "2026-12-24",
+      "statements": [
+        {
+          "adsh": "0001652044-26-000091",
+          "filing_date": "2026-12-29",
+          "form": "8-K",
+          "items": [
+            "1.05"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    {
       "key": "0000880266:2026-12-06",
       "cik": "0000880266",
       "company": "AGCO CORP /DE",
