@@ -19,6 +19,105 @@
       "first_seen": "2026-12-24"
     },
     {
+      "key": "CA:2026-12-21:vagaro:2026-10-23",
+      "jurisdiction": "CA",
+      "organization": "Vagaro",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-10-23"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634798",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "key": "CA:2026-12-21:td-bank:2026-10-27",
+      "jurisdiction": "CA",
+      "organization": "TD Bank",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-10-27"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634822",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "key": "CA:2026-12-21:parchment-llc:2026-12-04|2026-12-07",
+      "jurisdiction": "CA",
+      "organization": "Parchment LLC",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-12-04",
+        "2026-12-07"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634794",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "key": "CA:2026-12-21:gardaworld-security:2026-06-13",
+      "jurisdiction": "CA",
+      "organization": "GardaWorld Security",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-06-13"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634836",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "key": "CA:2026-12-21:dentons-us-llp:2026-08-11",
+      "jurisdiction": "CA",
+      "organization": "Dentons US LLP",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-08-11"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634807",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "key": "CA:2026-12-21:deer-park-monastery:2026-11-30",
+      "jurisdiction": "CA",
+      "organization": "Deer Park Monastery",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-11-30"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634814",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "key": "CA:2026-12-21:city-of-madera:2026-02-25",
+      "jurisdiction": "CA",
+      "organization": "City of Madera",
+      "reported_date": "2026-12-21",
+      "breach_dates": [
+        "2026-02-25"
+      ],
+      "affected": null,
+      "data_types": null,
+      "notice_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634837",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "first_seen": "2027-01-01"
+    },
+    {
       "key": "CA:2026-12-21:benefitfocus-inc:2026-06-15",
       "jurisdiction": "CA",
       "organization": "Benefitfocus, Inc.",
